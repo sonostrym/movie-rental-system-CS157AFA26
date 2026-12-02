@@ -1,5 +1,9 @@
 package movierental.model;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
 public class Customer {
     private int customerID;
     private String firstName;

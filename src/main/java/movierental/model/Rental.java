@@ -26,9 +26,9 @@ public class Rental {
         this.rentalID = rentalID;
         this.movieID = movieID;
         this.customerID = customerID;
-        this.rentalDate = LocalDate.now();
-        this.dueDate = this.rentalDate.plusDays(7); // Default due is a week
-        this.rentalStatus = "RENTED";
+        this.rentalDate = rentalDate;
+        this.dueDate = dueDate;
+        this.rentalStatus = rentalStatus;
     }
 
     // Get/Sets
@@ -72,6 +72,19 @@ public class Rental {
     }
     public void setRentalStatus(String status) {
         this.rentalStatus = status;
+    }
+
+    public boolean isOverdue() {
+        if ("RENTED".equals(rentalStatus)) {
+            if (dueDate == null) {
+                throw new IllegalStateException("Due date is null.");
+            }
+            if (dueDate.isBefore(LocalDate.now())) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     @Override

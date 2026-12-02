@@ -16,7 +16,7 @@ public class Rating {
     public Rating(int movieID, int customerID, int score, LocalDate reviewDate) {
         this.movieID = movieID;
         this.customerID = customerID;
-        this.ratingScore = score;
+        setRatingScore(score);
         this.reviewDate = reviewDate;
     }
 
@@ -24,7 +24,7 @@ public class Rating {
         this.ratingID = ratingID;
         this.movieID = movieID;
         this.customerID = customerID;
-        this.ratingScore = score;
+        setRatingScore(score);
         this.reviewDate = reviewDate;
     }
 
@@ -54,14 +54,17 @@ public class Rating {
         return ratingScore;
     }
     public void setRatingScore(int score) {
+        if (score < 1 || score > 10) {
+            throw new IllegalArgumentException("Score out of bounds.");
+        }
         this.ratingScore = score;
     }
 
     public LocalDate getReviewDate() {
         return reviewDate;
     }
-    public void setReviewDate() {
-        this.reviewDate = LocalDate.now();
+    public void setReviewDate(LocalDate date) {
+        this.reviewDate = date;
     }
 
     @Override

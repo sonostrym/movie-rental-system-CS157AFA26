@@ -19,8 +19,8 @@ public class DatabaseConnection {
             //insertCustomer(conn, "John", "Smith", "johnsmith@gmail.com", "(555)-555-5555");
             //insertMovie(conn, "The Odyssey", 2026, "Odysseus undergoes a long and perilous journey home to reunite with his son and wife.", 173, "Universal Pictures");
             //insertRental(conn, 1, getCustomerID(conn, "johnsmith@gmail.com"), LocalDate.now(), LocalDate.now().plusDays(7), "RENTED");
-            insertRating(conn, getMovieID(conn, "The Odyssey"), getCustomerID(conn, "johnsmith@gmail.com"), 8, LocalDate.now());
-            returnMovie(conn, getMovieID(conn, "The Odyssey"), getCustomerID(conn, "johnsmith@gmail.com"));
+            //insertRating(conn, getMovieID(conn, "The Odyssey"), getCustomerID(conn, "johnsmith@gmail.com"), 8, LocalDate.now());
+            //returnMovie(conn, getMovieID(conn, "The Odyssey"), getCustomerID(conn, "johnsmith@gmail.com"));
         }
         catch (Exception e) {
             e.printStackTrace();
@@ -132,13 +132,12 @@ public class DatabaseConnection {
     }
 
     public static void returnMovie(Connection conn, int movieID, int customerID) {
-        String query = "UPDATE Rentals SET rental_status='RETURNED' WHERE movieID = ? AND customerID = ? AND rental_status = 'RENTED';";
+        String query = "DELETE FROM Rentals WHERE movieID = ? AND customerID = ? AND rental_status = 'RENTED';";
         try {
             PreparedStatement pstmt = conn.prepareStatement(query);
             pstmt.setInt(1, movieID);
             pstmt.setInt(2, customerID);
 
-            
             if (pstmt.executeUpdate() > 0) {
                 System.out.printf("Successfully processed return of movie ID: %d from customer ID: %d", movieID, customerID);
             } else {

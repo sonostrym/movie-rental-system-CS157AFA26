@@ -18,11 +18,11 @@ public class DatabaseConnection {
             System.out.println("Database connection successful.");
 
             // Test statements
-            CustomerDao.insertCustomer(conn, "John", "Smith", "johnsmith@gmail.com", "(555)-555-5555");
-            MovieDao.insertMovie(conn, "The Odyssey", 2026, "Odysseus undergoes a long and perilous journey home to reunite with his son and wife.", 173, "Universal Pictures");
-            RentalDao.insertRental(conn, 1, CustomerDao.getCustomerID(conn, "johnsmith@gmail.com"), LocalDate.now(), LocalDate.now().plusDays(7), "RENTED");
-            RatingDao.insertRating(conn, MovieDao.getMovieID(conn, "The Odyssey"), CustomerDao.getCustomerID(conn, "johnsmith@gmail.com"), 8, LocalDate.now());
-            RentalDao.returnMovie(conn, MovieDao.getMovieID(conn, "The Odyssey"), CustomerDao.getCustomerID(conn, "johnsmith@gmail.com"));
+            //CustomerDao.insertCustomer(conn, "John", "Smith", "johnsmith@gmail.com", "(555)-555-5555");
+            //MovieDao.insertMovie(conn, "The Odyssey", 2026, "Odysseus undergoes a long and perilous journey home to reunite with his son and wife.", 173, "Universal Pictures");
+            //RentalDao.insertRental(conn, 1, CustomerDao.getCustomerID(conn, "johnsmith@gmail.com"), LocalDate.now(), LocalDate.now().plusDays(7), "RENTED");
+            //RatingDao.insertRating(conn, MovieDao.getMovieID(conn, "The Odyssey"), CustomerDao.getCustomerID(conn, "johnsmith@gmail.com"), 8, LocalDate.now());
+            //RentalDao.returnMovie(conn, MovieDao.getMovieID(conn, "The Odyssey"), CustomerDao.getCustomerID(conn, "johnsmith@gmail.com"));
         }
         catch (Exception e) {
             e.printStackTrace();

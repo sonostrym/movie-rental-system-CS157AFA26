@@ -19,7 +19,7 @@ public class DatabaseConnection {
             //insertCustomer(conn, "John", "Smith", "johnsmith@gmail.com", "(555)-555-5555");
             //insertMovie(conn, "The Odyssey", 2026, "Odysseus undergoes a long and perilous journey home to reunite with his son and wife.", 173, "Universal Pictures");
             //insertRental(conn, 1, getCustomerID(conn, "johnsmith@gmail.com"), LocalDate.now(), LocalDate.now().plusDays(7), "RENTED");
-            //insertRating(conn, getMovieID(conn, "The Odyssey"), getCustomerID(conn, "johnsmith@gmail.com"), 8, LocalDate.now());
+            insertRating(conn, getMovieID(conn, "The Odyssey"), getCustomerID(conn, "johnsmith@gmail.com"), 8, LocalDate.now());
             //returnMovie(conn, getMovieID(conn, "The Odyssey"), getCustomerID(conn, "johnsmith@gmail.com"));
         }
         catch (Exception e) {
@@ -114,7 +114,24 @@ public class DatabaseConnection {
 
     // Insert Rating
     public static void insertRating(Connection conn, int movieID, int customerID, int ratingScore, LocalDate reviewDate) {
-        String query = "INSERT INTO Ratings (movieID, customerID, rating_score, review_date) VALUES (?, ?, ?, ?);";
+        // Check if a customer has already rated this movie
+        String query = "SELECT * FROM Ratings WHERE movieID = ? AND customerID = ?;";
+        try {
+            PreparedStatement pstmt = conn.prepareStatement(query);
+            pstmt.setInt(1, movieID);
+            pstmt.setInt(2, customerID);
+
+            ResultSet rs = pstmt.executeQuery();
+            if (rs.next()) {
+                System.out.printf("Rating for movie ID: %d by customer ID: %d already exists.\n", movieID, customerID);
+                return;
+            }
+        }
+        catch (SQLException se) {
+            System.out.println("SQL Exception - " + se.getMessage());
+        }
+        
+        query = "INSERT INTO Ratings (movieID, customerID, rating_score, review_date) VALUES (?, ?, ?, ?);";
         try {
             PreparedStatement pstmt = conn.prepareStatement(query);
             pstmt.setInt(1, movieID);

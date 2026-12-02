@@ -18,8 +18,8 @@ public class DatabaseConnection {
             // Test statements
             //insertCustomer(conn, "John", "Smith", "johnsmith@gmail.com", "(555)-555-5555");
             //insertMovie(conn, "The Odyssey", 2026, "Odysseus undergoes a long and perilous journey home to reunite with his son and wife.", 173, "Universal Pictures");
-            insertRental(conn, 1, getCustomerID(conn, "johnsmith@gmail.com"), LocalDate.now(), LocalDate.now().plusDays(7), "RENTED");
-            
+            //insertRental(conn, 1, getCustomerID(conn, "johnsmith@gmail.com"), LocalDate.now(), LocalDate.now().plusDays(7), "RENTED");
+            insertRating(conn, getMovieID(conn, "The Odyssey"), getCustomerID(conn, "johnsmith@gmail.com"), 8, LocalDate.now());
         }
         catch (Exception e) {
             e.printStackTrace();
@@ -103,12 +103,31 @@ public class DatabaseConnection {
             pstmt.setString(5, rentalStatus);
 
             pstmt.executeUpdate();
-            System.out.printf("Successfully added rental of movie ID: %s by customer ID: %s.\n", movieID, customerID);
+            System.out.printf("Successfully added rental of movie ID: %d by customer ID: %d.\n", movieID, customerID);
 
         }
         catch (SQLException se) {
             System.out.println("SQL Exception - " + se.getMessage());
         }
+    }
+
+    // Insert Rating
+    public static void insertRating(Connection conn, int movieID, int customerID, int ratingScore, LocalDate reviewDate) {
+        String query = "INSERT INTO Ratings (movieID, customerID, rating_score, review_date) VALUES (?, ?, ?, ?);";
+        try {
+            PreparedStatement pstmt = conn.prepareStatement(query);
+            pstmt.setInt(1, movieID);
+            pstmt.setInt(2, customerID);
+            pstmt.setInt(3, ratingScore);
+            pstmt.setDate(4, Date.valueOf(reviewDate));
+
+            pstmt.executeUpdate();
+            System.out.printf("Successfully added rating of movie ID: %d by customer ID: %d with score %d.", movieID, customerID, ratingScore);
+        }
+        catch (SQLException se) {
+            System.out.println("SQL Exception - " + se.getMessage());
+        }
+
     }
     
     // Helper Methods
@@ -120,7 +139,7 @@ public class DatabaseConnection {
             pstmt.setString(1, email);
             ResultSet rs = pstmt.executeQuery();
             if (rs.next()) {
-            return rs.getInt("customerID");
+                return rs.getInt("customerID");
             }
             
         }
@@ -141,6 +160,22 @@ public class DatabaseConnection {
                 return 1; // Movie is currently rented
             } else {
                 return 0; // Movie is not currently rented
+            }
+        }
+        catch (SQLException se) {
+            System.out.println("SQL Exception - " + se.getMessage());
+        }
+        return -1;
+    }
+
+    public static int getMovieID(Connection conn, String title) {
+        String query = "SELECT movieID FROM Movies WHERE title = ?;";
+        try {
+            PreparedStatement pstmt = conn.prepareStatement(query);
+            pstmt.setString(1, title);
+            ResultSet rs = pstmt.executeQuery();
+            if (rs.next()) {
+                return rs.getInt("movieID");
             }
         }
         catch (SQLException se) {

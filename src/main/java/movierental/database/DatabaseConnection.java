@@ -14,8 +14,9 @@ public class DatabaseConnection {
             conn = DriverManager.getConnection(url, user, password);
             System.out.println("Database connection successful.");
 
-            // Test statement
+            // Test statements
             insertCustomer(conn, "John", "Smith", "johnsmith@gmail.com", "(555)-555-5555");
+            insertMovie(conn, "The Odyssey", 2026, "Odysseus undergoes a long and perilous journey home to reunite with his son and wife.", 173, "Universal Pictures");
         }
         catch (Exception e) {
             e.printStackTrace();
@@ -36,7 +37,7 @@ public class DatabaseConnection {
     // Insertion Functions
 
     // Insert Customer
-    public static int insertCustomer(Connection conn, String firstName, String lastName, String email, String phoneNumber) {
+    public static void insertCustomer(Connection conn, String firstName, String lastName, String email, String phoneNumber) {
         String query = "INSERT INTO Customers (first_name, last_name, email, phone_number) VALUES (?, ?, ?, ?);";
         try {
             PreparedStatement pstmt = conn.prepareStatement(query);
@@ -49,9 +50,29 @@ public class DatabaseConnection {
             System.out.printf("Successfully added customer %s %s.\n", firstName, lastName);
         }
         catch (SQLException se) {
-            System.out.println("SQL Error - " + se.getMessage());
+            System.out.println("SQL Exception - " + se.getMessage());
         }
-                return -1;
+    }
+
+    // Insert Movie
+    public static void insertMovie(Connection conn, String title, int year, String desc, int runtime, String studio) {
+        String query = "INSERT INTO Movies (title, year, description, runtime, studio) VALUES (?, ?, ?, ?, ?);";
+        try {
+            PreparedStatement pstmt = conn.prepareStatement(query);
+            pstmt.setString(1, title);
+            pstmt.setInt(2, year);
+            pstmt.setString(3, desc);
+            pstmt.setInt(4, runtime);
+            pstmt.setString(5, studio);
+
+            pstmt.executeUpdate();
+            System.out.println("Successfully added movie " + title);
+
+        }
+        catch (SQLException se) {
+            System.out.println("SQL Exception - " + se.getMessage());
+        }
+        
     }
 
 }

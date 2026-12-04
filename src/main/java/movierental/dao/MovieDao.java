@@ -5,38 +5,54 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import movierental.database.DatabaseConnection;
 import movierental.model.Movie;
 
 public class MovieDao {
     // SQL Methods
 
-    // Insert Movie
-    public static void insertMovie(Connection conn, String title, int year, String desc, int runtime, String studio) {
+    // CRUD format
+
+    // Create
+
+    // Insert movie obj
+    public static boolean insertMovie(Movie movie) {
         String query = "INSERT INTO Movies (title, year, description, runtime, studio) VALUES (?, ?, ?, ?, ?);";
-        try {
-            PreparedStatement pstmt = conn.prepareStatement(query);
-            pstmt.setString(1, title);
-            pstmt.setInt(2, year);
-            pstmt.setString(3, desc);
-            pstmt.setInt(4, runtime);
-            pstmt.setString(5, studio);
+        try (Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement(query)) {
 
-            pstmt.executeUpdate();
-            System.out.println("Successfully added movie " + title + ".");
+            pstmt.setString(1, movie.getTitle());
+            pstmt.setInt(2, movie.getYear());
+            pstmt.setString(3, movie.getDescription());
+            pstmt.setInt(4, movie.getRuntime());
+            pstmt.setString(5, movie.getStudioName());
 
-        }
-        catch (SQLException se) {
+            // Should return 1 to indicate 1 movie was inserted
+            int result = pstmt.executeUpdate();
+            if (result == 1) {
+                System.out.println("Successfully added movie " + movie.getTitle() + ".");
+                return true;
+            }
+
+
+        } catch (SQLException se) {
             System.out.println("SQL Exception - " + se.getMessage());
         }
-        
+
+        return false;
     }
 
-    // Get Movie ID from Title
-    public static int getMovieID(Connection conn, String title) {
+    // Read
+
+    // get movie ID by title
+    public static int getMovieID(String title) {
         String query = "SELECT movieID FROM Movies WHERE title = ?;";
-        try {
-            PreparedStatement pstmt = conn.prepareStatement(query);
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(query)) {
+
             pstmt.setString(1, title);
             ResultSet rs = pstmt.executeQuery();
             if (rs.next()) {
@@ -47,6 +63,24 @@ public class MovieDao {
             System.out.println("SQL Exception - " + se.getMessage());
         }
         return -1;
+    }
+
+    public static Movie getMovie(int movieID) {
+
+    }
+
+    public static List<Movie> getAllMovies() {
+
+    }
+
+    // Update
+    public static void updateMovie(Movie movie) {
+
+    }
+
+    // Delete
+    public static void deleteMovie(int movieID) {
+
     }
 
 }

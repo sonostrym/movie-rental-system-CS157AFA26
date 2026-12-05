@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS Movies (
     description TEXT,
     runtime INT NOT NULL,
     studio VARCHAR(255),
-    total_copies INT NOT NULL DEFAULT 1
+    total_copies INT NOT NULL DEFAULT 1,
     CONSTRAINT chk_copies_count CHECK (total_copies >= 0)
 );
 
@@ -20,8 +20,8 @@ CREATE TABLE IF NOT EXISTS Customers (
     customerID INT AUTO_INCREMENT PRIMARY KEY,
     first_name VARCHAR(255) NOT NULL,
     last_name VARCHAR(255) NOT NULL,
-    email VARCHAR(255) NOT NULL UNIQUE,
-    phone_number VARCHAR(15)
+    phone_number VARCHAR(15),
+    email VARCHAR(255) NOT NULL UNIQUE
 );
 
 CREATE TABLE IF NOT EXISTS Rentals (

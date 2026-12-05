@@ -18,14 +18,14 @@ public class CustomerDao {
 
     // Insert Customer
     public static boolean insertCustomer(Customer customer) {
-        String query = "INSERT INTO Customers (first_name, last_name, email, phone_number) VALUES (?, ?, ?, ?);";
+        String query = "INSERT INTO Customers (first_name, last_name, phone_number, email) VALUES (?, ?, ?, ?);";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
 
             pstmt.setString(1, customer.getFirstName());
             pstmt.setString(2, customer.getLastName());
-            pstmt.setString(3, customer.getEmail());
-            pstmt.setString(4, customer.getPhoneNumber());
+            pstmt.setString(3, customer.getPhoneNumber());
+            pstmt.setString(4, customer.getEmail());
 
             // Should return 1 to indicate 1 customer was inserted
             int result = pstmt.executeUpdate();
@@ -96,7 +96,7 @@ public class CustomerDao {
         catch (SQLException se) {
             System.out.println("SQL Exception - " + se.getMessage());
         }
-        return null;
+        return new ArrayList<>();
     }
 
     // Update

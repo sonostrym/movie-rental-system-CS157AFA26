@@ -7,79 +7,184 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import movierental.database.DatabaseConnection;
+import movierental.model.Customer;
 import movierental.model.Rental;
+import movierental.model.Movie;
 
 public class RentalDao {
     // SQL Methods
 
-    // Insert Rental
-    public static void insertRental(Connection conn, int movieID, int customerID, LocalDate rentalDate, LocalDate dueDate, String rentalStatus) {
-        // Check if movie can be rented
-        int rented = checkRentalStatus(conn, movieID);
-        switch (rented) {
-            case 0: 
-                break;
-            case 1:
-                System.out.println("Could not add rental - Movie is already rented.");
-                return;
-            case -1:
-                System.out.println("Could not add rental - SQLException.");
-                return;
-        }
-        
-        String query = "INSERT INTO Rentals (movieID, customerID, rental_date, due_date, rental_status) VALUES (?, ?, ?, ?, ?)";
-        try {
-            PreparedStatement pstmt = conn.prepareStatement(query);
-            pstmt.setInt(1, movieID);
-            pstmt.setInt(2, customerID);
-            pstmt.setDate(3, Date.valueOf(rentalDate));
-            pstmt.setDate(4, Date.valueOf(dueDate));
-            pstmt.setString(5, rentalStatus);
+    // Create
 
-            pstmt.executeUpdate();
-            System.out.printf("Successfully added rental of movie ID: %d by customer ID: %d.\n", movieID, customerID);
-
+    // Check availability and insert rental
+    public static boolean insertRental(Rental rental) {
+        if (!isMovieAvailable(rental.getMovieID())) {
+            return false;
         }
-        catch (SQLException se) {
-            System.out.println("SQL Exception - " + se.getMessage());
-        }
-    }
 
-    public static int checkRentalStatus(Connection conn, int movieID) {
-        String query = "SELECT * FROM Rentals WHERE movieID = ? AND rental_status = 'RENTED';";
-        try {
-            PreparedStatement pstmt = conn.prepareStatement(query);
-            pstmt.setInt(1, movieID);
-            
-            ResultSet rs = pstmt.executeQuery();
-            if (rs.next()) {
-                return 1; // Movie is currently rented
-            } else {
-                return 0; // Movie is not currently rented
+        String query = "INSERT INTO Rentals (movieID, customerID, rental_date, due_date) VALUES (?, ?, ?, ?)";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(query)) {
+
+            pstmt.setInt(1, rental.getMovieID());
+            pstmt.setInt(2, rental.getCustomerID());
+            pstmt.setDate(3, Date.valueOf(rental.getRentalDate()));
+            pstmt.setDate(4, Date.valueOf(rental.getDueDate()));
+
+            int result = pstmt.executeUpdate();
+            if (result == 1) {
+                System.out.printf("Successfully added rental of movie ID: %d by customer ID: %d.\n", rental.getMovieID(), rental.getCustomerID());
+                return true;
             }
         }
         catch (SQLException se) {
             System.out.println("SQL Exception - " + se.getMessage());
         }
+
+        return false;
+    }
+
+    // Read
+
+    // Retrieve a specific rental
+    public static Rental getRental(int rentalID) {
+        String query = "SELECT * FROM Rentals WHERE rentalID = ?;";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(query)) {
+
+            pstmt.setInt(1, rentalID);
+            ResultSet rs = pstmt.executeQuery();
+            if (rs.next()) {
+                return new Rental(rs.getInt("rentalID"), rs.getInt("movieID"), rs.getInt("customerID"),
+                                  rs.getDate("rental_date").toLocalDate(),
+                                  rs.getDate("due_date").toLocalDate());
+            }
+        }
+        catch (SQLException se) {
+            System.out.println("SQL Exception - " + se.getMessage());
+        }
+        return null;
+    }
+
+    // Get all active rentals
+    public static List<Rental> getAllRentals() {
+        String query = "SELECT * FROM Rentals;";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(query)) {
+
+            ResultSet rs = pstmt.executeQuery();
+            List<Rental> rentals = new ArrayList<>();
+            while (rs.next()) {
+                Rental r = new Rental(rs.getInt("rentalID"), rs.getInt("movieID"), rs.getInt("customerID"),
+                        rs.getDate("rental_date").toLocalDate(),
+                        rs.getDate("due_date").toLocalDate());
+                rentals.add(r);
+            }
+            return rentals;
+        }
+        catch (SQLException se) {
+            System.out.println("SQL Exception - " + se.getMessage());
+        }
+        return new ArrayList<>();
+    }
+
+    // Retrieve a customer's active rentals
+    public static List<Rental> getCustomerRentals(int customerID) {
+        String query = "SELECT * FROM Rentals WHERE customerID = ?;";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(query)) {
+
+            pstmt.setInt(1, customerID);
+
+            ResultSet rs = pstmt.executeQuery();
+            List<Rental> rentals = new ArrayList<>();
+            while (rs.next()) {
+                Rental r = new Rental(rs.getInt("rentalID"), rs.getInt("movieID"), rs.getInt("customerID"),
+                        rs.getDate("rental_date").toLocalDate(),
+                        rs.getDate("due_date").toLocalDate());
+                rentals.add(r);
+            }
+            return rentals;
+        }
+        catch (SQLException se) {
+            System.out.println("SQL Exception - " + se.getMessage());
+        }
+        return new ArrayList<>();
+    }
+
+    // INVENTORY AND AVAILABILITY
+
+    public static int getRentalCount(int movieID) {
+        // Count currently rented copies
+
+        String query = "SELECT COUNT(*) AS rental_count FROM Rentals WHERE movieID = ?;";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(query)) {
+
+            pstmt.setInt(1, movieID);
+            ResultSet rs = pstmt.executeQuery();
+            if (rs.next()) {
+                return rs.getInt("rental_count");
+            }
+
+        }
+        catch (SQLException se) {
+            System.out.println("SQL Exception - " + se.getMessage());
+        }
+
         return -1;
     }
 
-    public static void returnMovie(Connection conn, int movieID, int customerID) {
-        String query = "DELETE FROM Rentals WHERE movieID = ? AND customerID = ? AND rental_status = 'RENTED';";
-        try {
-            PreparedStatement pstmt = conn.prepareStatement(query);
-            pstmt.setInt(1, movieID);
-            pstmt.setInt(2, customerID);
+    public static int getAvailableCopies(int movieID) {
+        // Determine remaining available copies
 
-            if (pstmt.executeUpdate() > 0) {
-                System.out.printf("Successfully processed return of movie ID: %d from customer ID: %d", movieID, customerID);
-            } else {
-                System.out.println("No rental found.");
+        Movie movie = MovieDao.getMovie(movieID);
+        if (movie == null) {
+            return -1;
+        }
+
+        int rentalCount = getRentalCount(movieID);
+        if (rentalCount == -1) {
+            return -1;
+        }
+
+        if (rentalCount > movie.getTotalCopies()) {
+            return -1;
+        }
+
+        return movie.getTotalCopies() - rentalCount;
+
+    }
+
+    public static boolean isMovieAvailable(int movieID) {
+        // Determine whether a copy is available
+        return getAvailableCopies(movieID) >= 1;
+    }
+
+    // Delete
+
+    public static boolean returnMovie(int rentalID) {
+        // Delete a specific active rental
+        String query = "DELETE FROM Rentals WHERE rentalID = ?;";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(query)) {
+
+            pstmt.setInt(1, rentalID);
+            int result = pstmt.executeUpdate();
+            if (result == 1) {
+                System.out.println("Successfully deleted rental.");
+                return true;
             }
         }
         catch (SQLException se) {
             System.out.println("SQLException: " + se.getMessage());
         }
+
+        return false;
     }
 }

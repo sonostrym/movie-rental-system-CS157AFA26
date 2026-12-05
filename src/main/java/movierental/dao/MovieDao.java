@@ -73,18 +73,18 @@ public class MovieDao {
 
             pstmt.setInt(1, movieID);
             ResultSet rs = pstmt.executeQuery();
-            if (rs.next()) {
-                return new Movie(rs.getInt("movieID"), rs.getString("title"),
+                if (rs.next()) {
+                    return new Movie(rs.getInt("movieID"), rs.getString("title"),
                                     rs.getInt("year"), rs.getString("description"),
                                     rs.getInt("runtime"), rs.getString("studio"),
                                     rs.getInt("total_copies"));
+                }
             }
-        }
-        catch (SQLException se) {
+            catch (SQLException se) {
             System.out.println("SQL Exception - " + se.getMessage());
+            }
+            return null;
         }
-        return null;
-    }
 
     // Get all movies in the table
     public static List<Movie> getAllMovies() {
@@ -107,7 +107,7 @@ public class MovieDao {
         catch (SQLException se) {
             System.out.println("SQL Exception - " + se.getMessage());
         }
-        return null;
+        return new ArrayList<>();
     }
 
     // Update

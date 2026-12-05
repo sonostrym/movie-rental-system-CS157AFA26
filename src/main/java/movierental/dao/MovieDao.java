@@ -47,22 +47,30 @@ public class MovieDao {
 
     // Read
 
-    // get movie ID by title
-    public static int getMovieID(String title) {
-        String query = "SELECT movieID FROM Movies WHERE title = ?;";
+    // get movie by title (accounts for duplicate titles)
+    public static List<Movie> searchMoviesByTitle(String title) {
+        String query = "SELECT * FROM Movies WHERE title = ?;";
+
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
 
             pstmt.setString(1, title);
             ResultSet rs = pstmt.executeQuery();
-            if (rs.next()) {
-                return rs.getInt("movieID");
+            List<Movie> movies = new ArrayList<>();
+            while (rs.next()) {
+                Movie m = new Movie(rs.getInt("movieID"), rs.getString("title"),
+                        rs.getInt("year"), rs.getString("description"),
+                        rs.getInt("runtime"), rs.getString("studio"),
+                        rs.getInt("total_copies"));
+
+                movies.add(m);
             }
+            return movies;
         }
         catch (SQLException se) {
             System.out.println("SQL Exception - " + se.getMessage());
         }
-        return -1;
+        return new ArrayList<>();
     }
 
     // get movie by movie ID

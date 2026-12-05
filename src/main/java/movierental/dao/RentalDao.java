@@ -26,7 +26,7 @@ public class RentalDao {
             return false;
         }
 
-        String query = "INSERT INTO Rentals (movieID, customerID, rental_date, due_date) VALUES (?, ?, ?, ?)";
+        String query = "INSERT INTO Rentals (movieID, customerID, rental_date, due_date) VALUES (?, ?, ?, ?);";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
 

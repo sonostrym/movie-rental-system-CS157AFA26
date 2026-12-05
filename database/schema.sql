@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS Ratings (
     review_date DATE NOT NULL,
     CONSTRAINT fk_ratings_movie FOREIGN KEY (movieID) REFERENCES Movies(movieID),
     CONSTRAINT fk_ratings_customer FOREIGN KEY (customerID) REFERENCES Customers(customerID),
+    CONSTRAINT uq_movie_customer UNIQUE (movieID, customerID),
     CONSTRAINT chk_rating_score CHECK (rating_score BETWEEN 1 AND 10)
 );
 

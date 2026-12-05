@@ -11,7 +11,9 @@ CREATE TABLE IF NOT EXISTS Movies (
     year INT NOT NULL,
     description TEXT,
     runtime INT NOT NULL,
-    studio VARCHAR(255)
+    studio VARCHAR(255),
+    total_copies INT NOT NULL DEFAULT 1
+    CONSTRAINT chk_copies_count CHECK (total_copies >= 0)
 );
 
 CREATE TABLE IF NOT EXISTS Customers (
@@ -28,7 +30,6 @@ CREATE TABLE IF NOT EXISTS Rentals (
     customerID INT NOT NULL,
     rental_date DATE NOT NULL,
     due_date DATE NOT NULL,
-    rental_status ENUM('Rented', 'Returned') NOT NULL DEFAULT 'Rented',
     CONSTRAINT fk_rentals_movie FOREIGN KEY (movieID) REFERENCES Movies(movieID),
     CONSTRAINT fk_rentals_customer FOREIGN KEY (customerID) REFERENCES Customers(customerID)
 );
@@ -46,7 +47,6 @@ CREATE TABLE IF NOT EXISTS Ratings (
 
 
 -- Create Indexes
-CREATE INDEX idx_rentals_movieID ON Rentals(MovieID);
 CREATE INDEX idx_rentals_customerID ON Rentals(customerID);
 CREATE INDEX idx_ratings_movieID ON Ratings(movieID);
 CREATE INDEX idx_ratings_customerID ON Ratings(customerID); 

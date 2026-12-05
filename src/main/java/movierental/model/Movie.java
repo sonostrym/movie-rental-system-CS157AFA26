@@ -8,26 +8,29 @@ public class Movie {
     private String description;
     private int runtime;
     private String studioName;
+    private int totalCopies = 1;
 
     // Constructors
     public Movie() {}
 
     // No ID, default to be generated later
-    public Movie(String title, int year, String description, int runtime, String studio) {
+    public Movie(String title, int year, String description, int runtime, String studio, int numCopies) {
         this.title = title;
         this.year = year;
         this.description = description;
         this.runtime = runtime;
         this.studioName = studio;
+        this.totalCopies = numCopies;
     }
 
-    public Movie(int id, String title, int year, String description, int runtime, String studio) {
+    public Movie(int id, String title, int year, String description, int runtime, String studio, int numCopies) {
         this.movieID = id;
         this.title = title;
         this.year = year;
         this.description = description;
         this.runtime = runtime;
         this.studioName = studio;
+        this.totalCopies = numCopies;
     }
 
     // Get/Sets
@@ -73,8 +76,15 @@ public class Movie {
         this.studioName = studio;
     }
 
+    public int getTotalCopies() {
+        return totalCopies;
+    }
+    public void setTotalCopies(int numCopies) {
+        this.totalCopies = numCopies;
+    }
+
     @Override
     public String toString() {
-        return "Movie{Movie ID: " + movieID + ", Title: " + title + ", Year: " + year + ", Description: " + description + ", Runtime: " + runtime + ", Studio: " + studioName + "}";
+        return "Movie{Movie ID: " + movieID + ", Title: " + title + ", Year: " + year + ", Description: " + description + ", Runtime: " + runtime + ", Studio: " + studioName + ", Copies: " + totalCopies + "}";
     }
 }

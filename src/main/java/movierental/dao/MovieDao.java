@@ -20,7 +20,7 @@ public class MovieDao {
 
     // Insert movie obj
     public static boolean insertMovie(Movie movie) {
-        String query = "INSERT INTO Movies (title, year, description, runtime, studio) VALUES (?, ?, ?, ?, ?);";
+        String query = "INSERT INTO Movies (title, year, description, runtime, studio, total_copies) VALUES (?, ?, ?, ?, ?, ?);";
         try (Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement(query)) {
 
@@ -29,6 +29,7 @@ public class MovieDao {
             pstmt.setString(3, movie.getDescription());
             pstmt.setInt(4, movie.getRuntime());
             pstmt.setString(5, movie.getStudioName());
+            pstmt.setInt(6, movie.getTotalCopies());
 
             // Should return 1 to indicate 1 movie was inserted
             int result = pstmt.executeUpdate();
@@ -75,7 +76,8 @@ public class MovieDao {
             if (rs.next()) {
                 return new Movie(rs.getInt("movieID"), rs.getString("title"),
                                     rs.getInt("year"), rs.getString("description"),
-                                    rs.getInt("runtime"), rs.getString("studio"));
+                                    rs.getInt("runtime"), rs.getString("studio"),
+                                    rs.getInt("total_copies"));
             }
         }
         catch (SQLException se) {
@@ -95,7 +97,8 @@ public class MovieDao {
             while (rs.next()) {
                 Movie m = new Movie(rs.getInt("movieID"), rs.getString("title"),
                         rs.getInt("year"), rs.getString("description"),
-                        rs.getInt("runtime"), rs.getString("studio"));
+                        rs.getInt("runtime"), rs.getString("studio"),
+                        rs.getInt("total_copies"));
 
                 movies.add(m);
             }
@@ -109,7 +112,7 @@ public class MovieDao {
 
     // Update
     public static boolean updateMovie(Movie movie) {
-        String query = "UPDATE Movies SET title = ?, year = ?, description = ?, runtime = ?, studio = ? WHERE movieID = ?;";
+        String query = "UPDATE Movies SET title = ?, year = ?, description = ?, runtime = ?, studio = ?, total_copies = ? WHERE movieID = ?;";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
 
@@ -118,7 +121,8 @@ public class MovieDao {
             pstmt.setString(3, movie.getDescription());
             pstmt.setInt(4, movie.getRuntime());
             pstmt.setString(5, movie.getStudioName());
-            pstmt.setInt(6, movie.getMovieID());
+            pstmt.setInt(6, movie.getTotalCopies());
+            pstmt.setInt(7, movie.getMovieID());
 
             int result = pstmt.executeUpdate();
             if (result == 1) {

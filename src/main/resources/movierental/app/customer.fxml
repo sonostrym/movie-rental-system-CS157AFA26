@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" xmlns="http://javafx.com" xmlns:fx="http://javafx.com"
+      fx:controller="movierental.app.CustomerController">
+
+    <!-- Input Fields -->
+    <HBox spacing="10">
+        <TextField fx:id="firstNameField" promptText="First Name" />
+        <TextField fx:id="lastNameField" promptText="Last Name" />
+        <TextField fx:id="phoneField" promptText="Phone Number" />
+        <TextField fx:id="emailField" promptText="Email" />
+        <Button text="Create Customer Account" onAction="#handleCustomerAdd" />
+    </HBox>
+
+    <!-- Customer Table -->
+    <TableView fx:id="customerTable">
+        <columns>
+            <TableColumn fx:id="idCol" text="ID" />
+            <TableColumn fx:id="firstNameCol" text="First Name" />
+            <TableColumn fx:id="lastNameCol" text="Last Name" />
+            <TableColumn fx:id="phoneCol" text="Phone" />
+            <TableColumn fx:id="emailCol" text="Email" />
+        </columns>
+    </TableView>
+</VBox>

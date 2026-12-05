@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" xmlns="http://javafx.com" xmlns:fx="http://javafx.com"
+      fx:controller="movierental.app.MovieController">
+
+    <!-- Input Fields -->
+    <HBox spacing="10">
+        <TextField fx:id="titleField" promptText="Title" />
+        <TextField fx:id="yearField" promptText="Year" />
+        <TextField fx:id="runtimeField" promptText="Runtime" />
+        <TextField fx:id="descriptionField" promptText="Description" />
+        <TextField fx:id="studioField" promptText="Studio" />
+        <TextField fx:id="copyField" promptText="Total Copies" />
+        <Button text="Add Movie" onAction="#handleMovieAdd" />
+    </HBox>
+
+    <!-- Customer Table -->
+    <TableView fx:id="movieTable">
+        <columns>
+            <TableColumn fx:id="idCol" text="ID" />
+            <TableColumn fx:id="titleCol" text="Title" />
+            <TableColumn fx:id="yearCol" text="Year" />
+            <TableColumn fx:id="runtimeCol" text="Runtime" />
+            <TableColumn prefWidth="450" fx:id="descriptionCol" text="Description" />
+            <TableColumn fx:id="studioCol" text="Studio" />
+            <TableColumn fx:id="copyCol" text="Total Copies" />
+        </columns>
+    </TableView>
+</VBox>

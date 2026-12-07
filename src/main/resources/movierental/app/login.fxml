@@ -20,6 +20,14 @@
         <Button text="Log In" onAction="#handleLogin" />
     </HBox>
 
+    <!-- Signup -->
+    <Label text="Don't have an account?">
+        <style>
+            -fx-text-fill: gray;
+        </style>
+    </Label>
+    <Button text="Sign Up" onAction="#openSignupScreen" />
+
     <!-- Login Feedback -->
     <Label fx:id="errorLabel" style="-fx-text-fill: red;" />
 

@@ -71,6 +71,24 @@ public class LoginController {
         }
     }
 
+    @FXML
+    private void openSignupScreen() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/movierental/app/customer.fxml"));
+            Scene signup = new Scene(loader.load(), 1280, 720);
+
+            Stage stage = (Stage) emailField.getScene().getWindow();
+            stage.setTitle("Movie Rental System - Sign Up");
+            stage.setScene(signup);
+            stage.show();
+            
+        }
+        catch (IOException e) {
+            showError("Unable to load signup screen.");
+            e.printStackTrace();
+        }
+    }
+
     // Display login errors
     private void showError(String message) {
         errorLabel.setText(message);

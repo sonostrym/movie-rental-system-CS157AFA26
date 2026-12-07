@@ -13,7 +13,9 @@ CREATE TABLE IF NOT EXISTS Movies (
     runtime INT NOT NULL,
     studio VARCHAR(255),
     total_copies INT NOT NULL DEFAULT 1,
-    CONSTRAINT chk_copies_count CHECK (total_copies >= 0)
+    CONSTRAINT chk_copies_count CHECK (total_copies >= 0),
+    CONSTRAINT chk_runtime CHECK (runtime > 0),
+    CONSTRAINT chk_year CHECK (year > 0)
 );
 
 CREATE TABLE IF NOT EXISTS Customers (
@@ -31,7 +33,8 @@ CREATE TABLE IF NOT EXISTS Rentals (
     rental_date DATE NOT NULL,
     due_date DATE NOT NULL,
     CONSTRAINT fk_rentals_movie FOREIGN KEY (movieID) REFERENCES Movies(movieID),
-    CONSTRAINT fk_rentals_customer FOREIGN KEY (customerID) REFERENCES Customers(customerID)
+    CONSTRAINT fk_rentals_customer FOREIGN KEY (customerID) REFERENCES Customers(customerID),
+    CONSTRAINT chk_date CHECK (due_date >= rental_date)
 );
 
 CREATE TABLE IF NOT EXISTS Ratings (
@@ -46,8 +49,9 @@ CREATE TABLE IF NOT EXISTS Ratings (
     CONSTRAINT chk_rating_score CHECK (rating_score BETWEEN 1 AND 10)
 );
 
+USE rental_system;
 
--- Create Indexes
-CREATE INDEX idx_rentals_customerID ON Rentals(customerID);
-CREATE INDEX idx_ratings_movieID ON Ratings(movieID);
-CREATE INDEX idx_ratings_customerID ON Ratings(customerID); 
+INSERT INTO Customers
+    (first_name, last_name, phone_number, email)
+VALUES
+    ('Test', 'User', '555-0100', 'test@example.com');

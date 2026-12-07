@@ -8,7 +8,7 @@ import javafx.stage.Stage;
 public class RentalApp extends Application {
     @Override 
     public void start(Stage stage) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/movierental/app/movie.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/movierental/app/login.fxml"));
         Scene home = new Scene(loader.load(), 1280, 720);
         stage.setTitle("Movie Rental System");
         stage.setScene(home);

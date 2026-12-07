@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" alignment="CENTER" xmlns="http://javafx.com"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="movierental.app.LoginController">
+
+    <!-- Login Header -->
+    <Label text="Movie Rental System"
+           style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+    <Label text="Enter your email address to continue." />
+
+    <!-- Login Input -->
+    <HBox spacing="10" alignment="CENTER">
+        <TextField fx:id="emailField"
+                   promptText="Email Address"
+                   prefWidth="300"
+                   onAction="#handleLogin" />
+        <Button text="Log In" onAction="#handleLogin" />
+    </HBox>
+
+    <!-- Login Feedback -->
+    <Label fx:id="errorLabel" style="-fx-text-fill: red;" />
+
+</VBox>
+

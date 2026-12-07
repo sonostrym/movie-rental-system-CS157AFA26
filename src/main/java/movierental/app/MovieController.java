@@ -30,6 +30,12 @@ public class MovieController {
     @FXML private TableColumn<Customer, String> studioCol;
     @FXML private TableColumn<Customer, Integer> copyCol;
 
+    private Customer currentCustomer;
+
+    public void setCurrentCustomer(Customer customer) {
+        this.currentCustomer = customer;
+    }
+
     @FXML
     public void initialize() {
         idCol.setCellValueFactory(new PropertyValueFactory<>("movieID"));

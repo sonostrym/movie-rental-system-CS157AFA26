@@ -29,6 +29,7 @@
     <!-- Movie Actions -->
     <HBox spacing="10" alignment="CENTER_LEFT">
         <Button text="Rent Movie" onAction="#handleRentMovie" />
+        <Button text="View Details" onAction="#handleViewDetails" />
     </HBox>
 
     <!-- Feedback -->

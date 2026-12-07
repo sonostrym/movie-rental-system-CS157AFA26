@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="15" prefWidth="600" xmlns="http://javafx.com"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="movierental.app.MovieDetailsController">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20" />
+    </padding>
+
+    <!-- Movie Title -->
+    <Label fx:id="titleLabel" text="Movie Title" wrapText="true"
+           style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+
+    <!-- Movie Information -->
+    <VBox spacing="5">
+        <Label fx:id="yearLabel" text="Year:" />
+        <Label fx:id="runtimeLabel" text="Runtime:" />
+        <Label fx:id="studioLabel" text="Studio:" wrapText="true" />
+        <Label fx:id="availableCopiesLabel" text="Available Copies:" />
+    </VBox>
+
+    <Label text="Description" style="-fx-font-weight: bold;" />
+    <Label fx:id="descriptionLabel" wrapText="true" maxWidth="560" />
+
+    <Separator />
+
+    <!-- Average Rating -->
+    <Label text="Customer Ratings"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+    <Label fx:id="averageRatingLabel" text="Average Rating: N/A" />
+    <Label fx:id="ratingCountLabel" text="Total Ratings: 0" />
+
+    <Separator />
+
+    <!-- Current Customer's Rating -->
+    <Label text="Your Rating" style="-fx-font-weight: bold;" />
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <ComboBox fx:id="ratingComboBox" promptText="Select 1-10"
+                  prefWidth="130" />
+        <Button fx:id="rateButton" text="Submit Rating"
+                onAction="#handleRating" />
+        <Button fx:id="deleteRatingButton" text="Delete Rating"
+                onAction="#handleDeleteRating" disable="true" />
+    </HBox>
+
+    <!-- Feedback -->
+    <Label fx:id="feedbackLabel" wrapText="true" />
+
+    <!-- Window Actions -->
+    <HBox alignment="CENTER_RIGHT">
+        <Button text="Close" onAction="#handleClose" />
+    </HBox>
+
+</VBox>
+

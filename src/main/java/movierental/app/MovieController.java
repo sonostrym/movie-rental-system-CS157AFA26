@@ -2,9 +2,12 @@ package movierental.app;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
 import movierental.model.Customer;
 import movierental.model.Movie;
 import movierental.dao.MovieDao;
@@ -12,6 +15,9 @@ import movierental.model.Rental;
 import movierental.dao.RentalDao;
 import javafx.scene.control.Label;
 import javafx.beans.property.SimpleIntegerProperty;
+import javafx.stage.Modality;
+
+import java.io.IOException;
 
 public class MovieController {
     // Columns
@@ -86,6 +92,40 @@ public class MovieController {
         }
     }
 
+    @FXML
+    private void handleViewDetails() {
+        try {
+            feedbackLabel.setText("");
+
+            Movie selectedMovie = movieTable.getSelectionModel().getSelectedItem();
+            if (selectedMovie == null) {
+                showError("Movie not selected.");
+                return;
+            }
+
+            if (currentCustomer == null) {
+                showError("Invalid customer.");
+                return;
+            }
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/movierental/app/movieDetails.fxml"));
+
+            Scene rate = new Scene(loader.load(), 600, 650);
+            MovieDetailsController controller = loader.getController();
+            controller.setMovieDetails(selectedMovie, currentCustomer);
+
+            Stage detailsStage = new Stage();
+            detailsStage.setTitle("Movie Details");
+            detailsStage.setScene(rate);
+            detailsStage.initOwner(movieTable.getScene().getWindow());
+            detailsStage.initModality(Modality.WINDOW_MODAL);
+            detailsStage.showAndWait();
+
+        } catch (IOException e) {
+            showError("Unable to load details screen.");
+            e.printStackTrace();
+        }
+    }
 
     @FXML
     private void refreshTable() {

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" alignment="CENTER" xmlns="http://javafx.com" xmlns:fx="http://javafx.com"
+      fx:controller="movierental.app.RentalController">
+
+    <!-- Rentals Header -->
+    <Label text="Your Rentals"
+           style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+    <Label text="Select the movie you want to return." />
+    
+
+    <!-- Rental Table -->
+    <HBox spacing="20" alignment="CENTER_LEFT" style="-fx-padding: 50;" >
+        <TableView fx:id="rentalTable" HBox.hgrow="ALWAYS" >
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+            </columnResizePolicy>
+            <columns>
+                <TableColumn fx:id="movieIDCol" text="Movie ID" />
+                <TableColumn fx:id="rentalIDCol" text="Rental ID" />
+                <TableColumn prefWidth="320" fx:id="titleCol" text="Title" />
+                <TableColumn prefWidth="120" fx:id="rentalDateCol" text="Rental Date" />
+                <TableColumn prefWidth="120" fx:id="dueDateCol" text="Due Date" />
+            </columns>
+        </TableView>
+
+        <!-- Rental Page Actions -->
+        <VBox spacing="10" alignment="CENTER_RIGHT" style="-fx-padding: 30;">
+            <Button text="Return Movie" onAction="#handleReturnMovie" />
+        </VBox>
+    </HBox>
+
+    <!-- Return to Movie Catalog -->
+    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 30;">
+            <Button text="Back" onAction="#handlePageBack" />
+    </HBox>
+    
+
+    <!-- Feedback -->
+    <Label fx:id="feedbackLabel" wrapText="true" />
+
+</VBox>

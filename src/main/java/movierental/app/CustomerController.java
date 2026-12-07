@@ -48,13 +48,6 @@ public class CustomerController {
         Customer newCustomer = new Customer(0, firstNameField.getText(), lastNameField.getText(), phoneField.getText(), emailField.getText());
         CustomerDao.insertCustomer(newCustomer);
 
-        // Clear fields & refresh
-        firstNameField.clear();
-        lastNameField.clear();
-        phoneField.clear();
-        emailField.clear();
-        refreshTable();
-
         // Return to login
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/movierental/app/login.fxml"));

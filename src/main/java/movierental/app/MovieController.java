@@ -43,6 +43,7 @@ public class MovieController {
         welcomeLabel.setText("Welcome, " + customer.getFirstName());
     }
 
+
     @FXML
     public void initialize() {
         idCol.setCellValueFactory(new PropertyValueFactory<>("movieID"));
@@ -129,6 +130,45 @@ public class MovieController {
             e.printStackTrace();
         }
     }
+
+    // View current customer's active rentals
+    @FXML 
+    private void handleViewRentals() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/movierental/app/rental.fxml"));
+            Scene signup = new Scene(loader.load(), 1280, 720);
+            RentalController controller = loader.getController();
+            controller.setCurrentCustomer(currentCustomer);
+            
+            Stage rentalStage = (Stage) movieTable.getScene().getWindow();
+            rentalStage.setTitle("Movie Rental System - Active Rentals");
+            rentalStage.setScene(signup);
+            rentalStage.show();
+        }
+        catch (IOException e) {
+            showError("Unable to load customer rentals.");
+            e.printStackTrace();
+        }
+    }
+
+    // Return to login page
+    @FXML
+    private void handleLogout() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/movierental/app/login.fxml"));
+            Scene login = new Scene(loader.load(), 1280, 720);
+
+            Stage stage = (Stage) movieTable.getScene().getWindow();
+            stage.setTitle("Movie Rental System - Login");
+            stage.setScene(login);
+            stage.show();
+            
+        }
+        catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
 
     @FXML
     private void refreshTable() {

@@ -27,9 +27,15 @@
     </TableView>
 
     <!-- Movie Actions -->
-    <HBox spacing="10" alignment="CENTER_LEFT">
+    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 30;">
         <Button text="Rent Movie" onAction="#handleRentMovie" />
         <Button text="View Details" onAction="#handleViewDetails" />
+        <Button text="Your Rentals" onAction="#handleViewRentals" />
+    </HBox>
+
+    <!-- Logout -->
+    <HBox spacing="10" alignment="CENTER_RIGHT" style="-fx-padding: 30;">
+        <Button text="Log Out" onAction="#handleLogout" />
     </HBox>
 
     <!-- Feedback -->

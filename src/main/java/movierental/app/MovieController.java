@@ -37,6 +37,7 @@ public class MovieController {
 
     private Customer currentCustomer;
 
+    // Connects current user(customer) to the session
     public void setCurrentCustomer(Customer customer) {
         this.currentCustomer = customer;
         welcomeLabel.setText("Welcome, " + customer.getFirstName());
@@ -63,6 +64,7 @@ public class MovieController {
         refreshTable();
     }
 
+    // Select and rent a movie
     @FXML
     private void handleRentMovie() {
         feedbackLabel.setText("");
@@ -92,6 +94,7 @@ public class MovieController {
         }
     }
 
+    // View details of a movie (and ratings)
     @FXML
     private void handleViewDetails() {
         try {

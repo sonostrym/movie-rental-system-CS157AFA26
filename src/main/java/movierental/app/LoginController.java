@@ -62,6 +62,7 @@ public class LoginController {
             controller.setCurrentCustomer(customer);
 
             Stage stage = (Stage) emailField.getScene().getWindow();
+            stage.setTitle("Movie Rental System");
             stage.setScene(home);
 
         } catch (IOException e) {
@@ -71,6 +72,7 @@ public class LoginController {
         }
     }
 
+    // Opens sign up screen to insert new customers
     @FXML
     private void openSignupScreen() {
         try {

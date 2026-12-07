@@ -2,22 +2,18 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox spacing="10" xmlns="http://javafx.com" xmlns:fx="http://javafx.com"
+<VBox spacing="10" xmlns="http://javafx.com"
+      xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="movierental.app.MovieController">
 
-    <!-- Input Fields -->
-    <HBox spacing="10">
-        <TextField fx:id="titleField" promptText="Title" />
-        <TextField fx:id="yearField" promptText="Year" />
-        <TextField fx:id="runtimeField" promptText="Runtime" />
-        <TextField fx:id="descriptionField" promptText="Description" />
-        <TextField fx:id="studioField" promptText="Studio" />
-        <TextField fx:id="copyField" promptText="Total Copies" />
-        <Button text="Add Movie" onAction="#handleMovieAdd" />
-    </HBox>
+    <!-- Header -->
+    <Label text="Movie Catalog"
+           style="-fx-font-size: 24px; -fx-font-weight: bold;" />
 
-    <!-- Customer Table -->
-    <TableView fx:id="movieTable">
+    <Label fx:id="welcomeLabel" text="Welcome!" />
+
+    <!-- Movie Table -->
+    <TableView fx:id="movieTable" VBox.vgrow="ALWAYS">
         <columns>
             <TableColumn fx:id="idCol" text="ID" />
             <TableColumn fx:id="titleCol" text="Title" />
@@ -26,6 +22,16 @@
             <TableColumn prefWidth="450" fx:id="descriptionCol" text="Description" />
             <TableColumn fx:id="studioCol" text="Studio" />
             <TableColumn fx:id="copyCol" text="Total Copies" />
+            <TableColumn fx:id="availableCol" text="Available Copies" prefWidth="120" />
         </columns>
     </TableView>
+
+    <!-- Movie Actions -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="Rent Movie" onAction="#handleRentMovie" />
+    </HBox>
+
+    <!-- Feedback -->
+    <Label fx:id="feedbackLabel" />
+
 </VBox>

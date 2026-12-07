@@ -48,10 +48,3 @@ CREATE TABLE IF NOT EXISTS Ratings (
     CONSTRAINT uq_movie_customer UNIQUE (movieID, customerID),
     CONSTRAINT chk_rating_score CHECK (rating_score BETWEEN 1 AND 10)
 );
-
-USE rental_system;
-
-INSERT INTO Customers
-    (first_name, last_name, phone_number, email)
-VALUES
-    ('Test', 'User', '555-0100', 'test@example.com');

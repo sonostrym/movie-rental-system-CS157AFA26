@@ -8,7 +8,7 @@ public class DatabaseConnection {
 
     private static final String URL = "jdbc:mysql://localhost:3306/rental_system";
     private static final String USER = "root";
-    private static final String PASSWORD = "";
+    private static final String PASSWORD = "5325";
 
     // Establish and return connection to database
     // Lets DAO classes access connection easily
